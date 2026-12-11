@@ -254,7 +254,7 @@ pub fn shade_pixel(material: Material, ray: Ray, hit: Hit, lights: &Vec<Light>, 
 
 
                 //ADD DIFFUSE TERM: kd I max(0, n · l)
-                let diffuse_amount = max(0.0, n.dot(l));
+                let diffuse_amount = n.dot(l).max(0.0); //
                 light_shading += k_d * light.get_intensity() * diffuse_amount;
 
                 //ADD SPECULAR TERM: ks I max(0, n · h)p 
@@ -262,7 +262,7 @@ pub fn shade_pixel(material: Material, ray: Ray, hit: Hit, lights: &Vec<Light>, 
                 light_shading += k_s * light.get_intensity() * specular_amount;
             }
 
-            //average the contributions from all light samples to get final shading value
+            //average the contributions from all light samples to get final shading value --> its like some samples might be blocked but not all will causing soft shadows??
             shading += light_shading / sample_count;
         }
 
