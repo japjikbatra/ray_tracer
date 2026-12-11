@@ -12,6 +12,9 @@ render.rs:
  - added a new function render_with_samples to take care of distributed ray tracing (using jittered supersampling)
  - edited shade pixel function (lights for loop to take into account all the samples in the rect area light when shadowing and shading etc.)
 scene.rs: added rectanglear area light to light struct
+camera.rs: 
+ - added depth of fielld and focus distance to camera struct.  
+ - added a camera_ray_with_dof method to calculate the multiple rays shooting out of camera lens a random angles to the same focus point
 
 ## Lectures this project builds off of: 
 Refraction, Shadows, Mesh Rendering, Ray Tracing
