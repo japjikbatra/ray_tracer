@@ -1,0 +1,22 @@
+# Final Project
+
+Project D: distributed ray tracing, soft shadows, depth of field, and glossy reflection
+
+## Running Instructions
+
+`cargo test`
+`cargo run`
+
+## Files with the edits
+
+
+## Lectures this project builds off of: 
+Refraction, Shadows, Mesh Rendering, Ray Tracing
+
+## Video link:
+
+
+## 3 academic references:
+1. Cook, Porter and Carpenter, "Distributed ray tracing", SIGGRAPH 1984. 
+2. Cook, "Stochastic sampling in computer graphics", ACM TOG 5(1), 1986. Mitchell, "Generating antialiased images at low sampling densities", SIGGRAPH 1987. 
+3. Pharr, Jakob and Humphreys, Physically Based Rendering, 4th ed., chapters 5 and 8.
