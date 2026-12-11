@@ -13,6 +13,10 @@ pub struct Camera{
     lower_left: Vec3,
     horizontal: Vec3,
     vertical: Vec3,
+
+    //add depth of field parameters
+    lens_radius: f32,
+    focus_distance: f32,
 }
 
 impl Camera{
@@ -33,7 +37,8 @@ impl Camera{
 
         let lower_left = eye - w - (viewport_h/2.0)*v - (viewport_w/2.0)*u;
 
-        Self { origin: eye, u, v, w, lower_left, horizontal, vertical}
+        //note: lens radius = 0 because normal pinhole camera like we had.
+        Self { origin: eye, u, v, w, lower_left, horizontal, vertical, lens_radius: 0.0, focus_distance: 1.0}
     } 
 
     ///## Camera ray
