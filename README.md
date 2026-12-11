@@ -8,7 +8,8 @@ Project D: distributed ray tracing, soft shadows, depth of field, and glossy ref
 `cargo run`
 
 ## Files with the edits
-
+render.rs: added a new function render_with_samples to take care of distributed ray tracing (using jittered supersampling)
+scene.rs: added rectanglear area light to light struct
 
 ## Lectures this project builds off of: 
 Refraction, Shadows, Mesh Rendering, Ray Tracing
