@@ -8,6 +8,13 @@ use glam::Vec3;
 pub struct Light{
     pos: Vec3,
     intensity: f32,
+
+    //adding vectors from center to rect edges
+    u_axis: Vec3,
+    v_axis: Vec3,
+
+    //number of light samples
+    samples_dimension: u32,
 }
 
 impl Light{
@@ -15,6 +22,20 @@ impl Light{
         Self { 
             pos: pos, 
             intensity: intensity,
+            u_axis: Vec3::ZERO,
+            v_axis: Vec3::ZERO,
+            samples_dimension: 1,
+        }
+    }
+
+    //area light constructor
+    pub fn area(center: Vec3, half_width: Vec3, half_height: Vec3, intensity: f32, samples_dimension: u32) -> Self {
+        Self {
+            pos: center,
+            intensity,
+            u_axis: half_width,
+            v_axis: half_height,
+            samples_dimension,
         }
     }
 
