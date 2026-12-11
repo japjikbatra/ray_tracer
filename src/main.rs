@@ -322,6 +322,91 @@ fn main() {
         .unwrap();   
 
 
+        
+    
+    //depth of field stuff
+    let camera_dof = Camera::new(
+        Vec3::new(0.0, 0.0, 0.0),
+        Vec3::new(0.0, 0.0, 50.0),
+        Vec3::new(0.0, 1.0, 0.0),
+        60.0,
+        aspect,
+    ).with_depth_of_field(
+        1.0,  // lens radius
+        50.0, // focus distance
+    );
+
+    let film_dof = render_with_samples(
+        camera_dof,
+        &scene,
+        width,
+        height,
+        background,
+        &lights,
+        ambient,
+        16,
+    );
+
+    film_dof
+        .save("spheres_dof_1.png")
+        .unwrap();
+
+
+
+    let camera_dof = Camera::new(
+        Vec3::new(0.0, 0.0, 0.0),
+        Vec3::new(0.0, 0.0, 50.0),
+        Vec3::new(0.0, 1.0, 0.0),
+        60.0,
+        aspect,
+    ).with_depth_of_field(
+        1.0,  // lens radius
+        30.0, // focus distance
+    );
+
+    let film_dof = render_with_samples(
+        camera_dof,
+        &scene,
+        width,
+        height,
+        background,
+        &lights,
+        ambient,
+        16,
+    );
+
+    film_dof
+        .save("spheres_dof_2.png")
+        .unwrap();
+
+
+    let camera_dof = Camera::new(
+        Vec3::new(0.0, 0.0, 0.0),
+        Vec3::new(0.0, 0.0, 50.0),
+        Vec3::new(0.0, 1.0, 0.0),
+        60.0,
+        aspect,
+    ).with_depth_of_field(
+        1.0,  // lens radius
+        70.0, // focus distance
+    );
+
+    let film_dof = render_with_samples(
+        camera_dof,
+        &scene,
+        width,
+        height,
+        background,
+        &lights,
+        ambient,
+        16,
+    );
+
+    film_dof
+        .save("spheres_dof_3.png")
+        .unwrap();
+
+
 
 //     let lights = vec![
 //     Light::new(
