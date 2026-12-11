@@ -157,56 +157,115 @@ pub fn shade_pixel(material: Material, ray: Ray, hit: Hit, lights: &Vec<Light>, 
 
         let mut shading = ambient;
 
-        //given the global positions of all lights
-        for light in lights{
-            //compute the light vector (given the shading point, and light point)
-            let l = (light.get_pos() - p).normalize();
+        //old light code
+        // //given the global positions of all lights
+        // for light in lights{
+        //     //compute the light vector (given the shading point, and light point)
+        //     let l = (light.get_pos() - p).normalize();
 
-            //shadowss
-            let light_distance = (light.get_pos() - p).length();
-            let shadow_origin = p + n * 0.001;
+        //     //shadowss
+        //     let light_distance = (light.get_pos() - p).length();
+        //     let shadow_origin = p + n * 0.001;
 
 
             
-            //used ai to help with generating syntax for this
-            let in_shadow = scene.shapes.iter().any(|other_shape| {
-                other_shape
-                    .hit(
-                        shadow_origin,
-                        l,
-                        0.001,
-                        light_distance,
-                    )
-                    .is_some()
-            });
+        //     //used ai to help with generating syntax for this
+        //     let in_shadow = scene.shapes.iter().any(|other_shape| {
+        //         other_shape
+        //             .hit(
+        //                 shadow_origin,
+        //                 l,
+        //                 0.001,
+        //                 light_distance,
+        //             )
+        //             .is_some()
+        //     });
 
-            if in_shadow {
-                continue;
+        //     if in_shadow {
+        //         continue;
+        //     }
+
+
+
+        //     //compute h = norm(v + l)
+        //     let h = (v+l).normalize();
+
+
+        //     //ADD DIFFUSE TERM: kd I max(0, n · l)
+        //     //max(0, n.dot(l))
+        //     let mut temp = n.dot(l);
+        //     if(temp<0.0){
+        //         temp = 0.0;
+        //     }
+        //     //5. For each light in the scene: add kd I max(0, n · l) to L
+        //     shading = shading + k_d * light.get_intensity() * temp;
+
+        //     //ADD SPECULAR TERM: ks I max(0, n · h)p 
+        //     let mut temp2 = n.dot(h);
+        //     if(temp2<0.0){
+        //         temp2 = 0.0;
+        //     }
+        //     shading = shading + k_s * light.get_intensity() * temp2.powf(phong);
+
+        // }
+
+
+        for light in lights {
+            //get all the samples points for the light (will be 1 if point light)
+            let light_samples = light.sample_points();
+            //store number of samples
+            let sample_count = light_samples.len() as f32;
+
+            //create a light_shading vector that accumulates the light from all the samples
+            let mut light_shading = Vec3::ZERO;
+
+            //for each light sample --> similar logic
+            for light_position in light_samples {
+                //compute the light vector given the shadind point and light point
+                let to_light = light_position - p;
+                //normalize
+                let l = to_light.normalize();
+
+                //shadowss
+                let light_distance = to_light.length();
+                //move slightly away from the surface (epsilon)
+                let shadow_origin = p + n * 0.001;
+
+                //used ai for this
+                // Cast a shadow ray toward this particular light sample
+                let in_shadow = scene.shapes.iter().any(|other_shape| {
+                    other_shape
+                        .hit(
+                            shadow_origin,
+                            l,
+                            0.001,
+                            light_distance,
+                        )
+                        .is_some()
+                });
+
+                // This light sample is blocked
+                if in_shadow {
+                    continue;
+                }
+
+                //compute h = norm(v + l) --> blinn phone half vector
+                let h = (v + l).normalize();
+
+
+                //ADD DIFFUSE TERM: kd I max(0, n · l)
+                let diffuse_amount = max(0.0, n.dot(l));
+                light_shading += k_d * light.get_intensity() * diffuse_amount;
+
+                //ADD SPECULAR TERM: ks I max(0, n · h)p 
+                let specular_amount = n.dot(h).max(0.0).powf(phong);
+                light_shading += k_s * light.get_intensity() * specular_amount;
             }
 
-
-
-            //compute h = norm(v + l)
-            let h = (v+l).normalize();
-
-
-            //ADD DIFFUSE TERM: kd I max(0, n · l)
-            //max(0, n.dot(l))
-            let mut temp = n.dot(l);
-            if(temp<0.0){
-                temp = 0.0;
-            }
-            //5. For each light in the scene: add kd I max(0, n · l) to L
-            shading = shading + k_d * light.get_intensity() * temp;
-
-            //ADD SPECULAR TERM: ks I max(0, n · h)p 
-            let mut temp2 = n.dot(h);
-            if(temp2<0.0){
-                temp2 = 0.0;
-            }
-            shading = shading + k_s * light.get_intensity() * temp2.powf(phong);
-
+            //average the contributions from all light samples to get final shading value
+            shading += light_shading / sample_count;
         }
+
 
         //○ 6. Clamp L to [0, 1] and store it in the pixel
         let lam = shading.clamp(Vec3::new(0.0, 0.0, 0.0), Vec3::new(1.0, 1.0, 1.0));
