@@ -271,6 +271,57 @@ fn main() {
     film1_aa.save("spheres_4.png").unwrap();
 
 
+    //rect area light testing
+    let soft_lights = vec![
+        Light::area(
+            Vec3::new(-20.0, 40.0, 25.0),
+            Vec3::new(4.0, 0.0, 0.0),
+            Vec3::new(0.0, 0.0, 4.0),
+            0.6,
+            8,
+        ),
+        Light::area(
+            Vec3::new(20.0, 40.0, 25.0),
+            Vec3::new(4.0, 0.0, 0.0),
+            Vec3::new(0.0, 0.0, 4.0),
+            0.6,
+            8,
+        ),
+    ];
+
+    let ambient = Color::new(
+        0.1,
+        0.1,
+        0.1,
+        1.0,
+    );
+
+
+
+    // Soft-shadow version
+    let camera_soft = Camera::new(
+        Vec3::new(0.0, 0.0, 0.0),
+        Vec3::new(0.0, 0.0, 50.0),
+        Vec3::new(0.0, 1.0, 0.0),
+        60.0,
+        aspect,
+    );
+
+    let soft_film = render(
+        camera_soft,
+        &scene,
+        width,
+        height,
+        background,
+        &soft_lights,
+        ambient,
+    );
+
+    soft_film
+        .save("spheres_soft_shadows.png")
+        .unwrap();   
+
+
 
 //     let lights = vec![
 //     Light::new(
