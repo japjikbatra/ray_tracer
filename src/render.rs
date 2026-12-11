@@ -22,7 +22,8 @@ pub fn render(camera: Camera, scene: &Scene, width: u32, height: u32, background
             let s = column as f32/width as f32;
             let t = 1.0 - (row as f32/height as f32);
 
-            let ray = camera.camera_ray(s, t);
+            // let ray = camera.camera_ray(s, t);
+            let ray = camera.camera_ray_with_dof(s, t);
 
             let mut nearest_p = f32::INFINITY;
             let mut p_color = background;
@@ -82,7 +83,9 @@ pub fn render_with_samples(camera: Camera, scene: &Scene, width: u32, height: u3
                     let t = 1.0 - (row as f32 + i_offset) / height as f32;
 
                     //get ray
-                    let ray = camera.camera_ray(s, t);
+                    // let ray = camera.camera_ray(s, t);
+                    //camera ray using depth of field
+                    let ray = camera.camera_ray_with_dof(s, t);
 
                     //basically same stuff
                     let mut nearest_p = f32::INFINITY;
