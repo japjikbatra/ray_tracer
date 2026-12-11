@@ -7,6 +7,8 @@ Project D: distributed ray tracing, soft shadows, depth of field
 `cargo test`
 `cargo run`
 
+** Disclaimer: the code takes a while to run
+
 ## Files with the edits
 render.rs: 
  - added a new function render_with_samples to take care of distributed ray tracing (using jittered supersampling)
@@ -20,7 +22,7 @@ camera.rs:
  - added depth of fielld and focus distance to camera struct.  
  - added a camera_ray_with_dof method to calculate the multiple rays shooting out of camera lens a random angles to the same focus point
 
- 
+
  main.rs
  - testing of code and producing images
 
@@ -28,6 +30,7 @@ camera.rs:
 Refraction, Shadows, Mesh Rendering, Ray Tracing
 
 ## Video link:
+https://youtu.be/BKWlRo6kWR4   
 
 
 ## 3 academic references:
