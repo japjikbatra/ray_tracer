@@ -34,122 +34,122 @@ use crate::obj::{load_obj};
 
 
 
-fn make_smooth_test_mesh() -> Polymesh {
-    use std::f32::consts::PI;
+// fn make_smooth_test_mesh() -> Polymesh {
+//     use std::f32::consts::PI;
 
-    let segments: usize = 16;
-    let radius = 3.0;
-    let height = 2.0;
+//     let segments: usize = 16;
+//     let radius = 3.0;
+//     let height = 2.0;
 
-    let mut vertices = Vec::new();
-    let mut triangles = Vec::new();
+//     let mut vertices = Vec::new();
+//     let mut triangles = Vec::new();
 
-    // Create two rows of vertices along a curved arc
-    for i in 0..=segments {
-        let fraction = i as f32 / segments as f32;
-        let theta = -PI / 3.0 + (2.0 * PI / 3.0) * fraction;
+//     // Create two rows of vertices along a curved arc
+//     for i in 0..=segments {
+//         let fraction = i as f32 / segments as f32;
+//         let theta = -PI / 3.0 + (2.0 * PI / 3.0) * fraction;
 
-        let x = radius * theta.sin();
-        let z = radius * theta.cos();
+//         let x = radius * theta.sin();
+//         let z = radius * theta.cos();
 
-        vertices.push(Vec3::new(x, -height / 2.0, z));
-        vertices.push(Vec3::new(x,  height / 2.0, z));
-    }
+//         vertices.push(Vec3::new(x, -height / 2.0, z));
+//         vertices.push(Vec3::new(x,  height / 2.0, z));
+//     }
 
-    // Connect neighboring vertices into triangles
-    for i in 0..segments {
-        let bottom_left = (2 * i) as u32;
-        let top_left = bottom_left + 1;
-        let bottom_right = bottom_left + 2;
-        let top_right = bottom_left + 3;
+//     // Connect neighboring vertices into triangles
+//     for i in 0..segments {
+//         let bottom_left = (2 * i) as u32;
+//         let top_left = bottom_left + 1;
+//         let bottom_right = bottom_left + 2;
+//         let top_right = bottom_left + 3;
 
-        triangles.push([bottom_left, bottom_right, top_right]);
-        triangles.push([bottom_left, top_right, top_left]);
-    }
+//         triangles.push([bottom_left, bottom_right, top_right]);
+//         triangles.push([bottom_left, top_right, top_left]);
+//     }
 
-    let color = Color::new(0.2, 0.5, 1.0, 1.0);
+//     let color = Color::new(0.2, 0.5, 1.0, 1.0);
 
-    // Empty normals causes Polymesh::new to calculate them automatically
-    Polymesh::new(
-        vertices,
-        triangles,
-        Vec::new(),
-        color,
-        Transform::new(
-            Vec3::ZERO,
-            Vec3::ZERO,
-            Vec3::ONE,
-        ),
-        Material::new(
-            color,
-            Color::new(1.0, 1.0, 1.0, 1.0),
-            32.0,
-        ),
-    )
-}
+//     // Empty normals causes Polymesh::new to calculate them automatically
+//     Polymesh::new(
+//         vertices,
+//         triangles,
+//         Vec::new(),
+//         color,
+//         Transform::new(
+//             Vec3::ZERO,
+//             Vec3::ZERO,
+//             Vec3::ONE,
+//         ),
+//         Material::new(
+//             color,
+//             Color::new(1.0, 1.0, 1.0, 1.0),
+//             32.0,
+//         ),
+//     )
+// }
 
 
-fn make_large_pyramid() -> Polymesh {
-    let color = Color::new(0.9, 0.25, 0.05, 1.0);
+// fn make_large_pyramid() -> Polymesh {
+//     let color = Color::new(0.9, 0.25, 0.05, 1.0);
 
-    let vertices = vec![
-    // Front face
-    Vec3::new(-4.0, 0.0, -4.0),
-    Vec3::new( 0.0, 8.0,  0.0),
-    Vec3::new( 4.0, 0.0, -4.0),
+//     let vertices = vec![
+//     // Front face
+//     Vec3::new(-4.0, 0.0, -4.0),
+//     Vec3::new( 0.0, 8.0,  0.0),
+//     Vec3::new( 4.0, 0.0, -4.0),
 
-    // Right face
-    Vec3::new( 4.0, 0.0, -4.0),
-    Vec3::new( 0.0, 8.0,  0.0),
-    Vec3::new( 4.0, 0.0,  4.0),
+//     // Right face
+//     Vec3::new( 4.0, 0.0, -4.0),
+//     Vec3::new( 0.0, 8.0,  0.0),
+//     Vec3::new( 4.0, 0.0,  4.0),
 
-    // Back face
-    Vec3::new( 4.0, 0.0,  4.0),
-    Vec3::new( 0.0, 8.0,  0.0),
-    Vec3::new(-4.0, 0.0,  4.0),
+//     // Back face
+//     Vec3::new( 4.0, 0.0,  4.0),
+//     Vec3::new( 0.0, 8.0,  0.0),
+//     Vec3::new(-4.0, 0.0,  4.0),
 
-    // Left face
-    Vec3::new(-4.0, 0.0,  4.0),
-    Vec3::new( 0.0, 8.0,  0.0),
-    Vec3::new(-4.0, 0.0, -4.0),
+//     // Left face
+//     Vec3::new(-4.0, 0.0,  4.0),
+//     Vec3::new( 0.0, 8.0,  0.0),
+//     Vec3::new(-4.0, 0.0, -4.0),
 
-    // Bottom triangle 1
-    Vec3::new(-4.0, 0.0, -4.0),
-    Vec3::new( 4.0, 0.0, -4.0),
-    Vec3::new( 4.0, 0.0,  4.0),
+//     // Bottom triangle 1
+//     Vec3::new(-4.0, 0.0, -4.0),
+//     Vec3::new( 4.0, 0.0, -4.0),
+//     Vec3::new( 4.0, 0.0,  4.0),
 
-    // Bottom triangle 2
-    Vec3::new(-4.0, 0.0, -4.0),
-    Vec3::new( 4.0, 0.0,  4.0),
-    Vec3::new(-4.0, 0.0,  4.0),
-];
+//     // Bottom triangle 2
+//     Vec3::new(-4.0, 0.0, -4.0),
+//     Vec3::new( 4.0, 0.0,  4.0),
+//     Vec3::new(-4.0, 0.0,  4.0),
+// ];
 
-let triangles = vec![
-    [0, 1, 2],       // front
-    [3, 4, 5],       // right
-    [6, 7, 8],       // back
-    [9, 10, 11],     // left
-    [12, 13, 14],    // bottom
-    [15, 16, 17],    // bottom
-];
+// let triangles = vec![
+//     [0, 1, 2],       // front
+//     [3, 4, 5],       // right
+//     [6, 7, 8],       // back
+//     [9, 10, 11],     // left
+//     [12, 13, 14],    // bottom
+//     [15, 16, 17],    // bottom
+// ];
 
-    Polymesh::new(
-        vertices,
-        triangles,
-        Vec::new(), // automatically calculate normals
-        color,
-        Transform::new(
-            Vec3::ZERO,
-            Vec3::ZERO,
-            Vec3::ONE,
-        ),
-        Material::new(
-            color,
-            Color::new(1.0, 1.0, 1.0, 1.0),
-            32.0,
-        ),
-    )
-}
+//     Polymesh::new(
+//         vertices,
+//         triangles,
+//         Vec::new(), // automatically calculate normals
+//         color,
+//         Transform::new(
+//             Vec3::ZERO,
+//             Vec3::ZERO,
+//             Vec3::ONE,
+//         ),
+//         Material::new(
+//             color,
+//             Color::new(1.0, 1.0, 1.0, 1.0),
+//             32.0,
+//         ),
+//     )
+// }
 
 
 fn main() {
@@ -272,508 +272,508 @@ fn main() {
 
 
 
-    let lights = vec![
-    Light::new(
-        Vec3::new(-20.0, 40.0, 25.0),
-        0.7,
-    ),
-    Light::new(
-        Vec3::new(20.0, 10.0, 25.0),
-        0.6,
-    ),
-    ];
+//     let lights = vec![
+//     Light::new(
+//         Vec3::new(-20.0, 40.0, 25.0),
+//         0.7,
+//     ),
+//     Light::new(
+//         Vec3::new(20.0, 10.0, 25.0),
+//         0.6,
+//     ),
+//     ];
 
-    let camera2 = Camera::new(Vec3::new(10.0, 4.0, -6.0), Vec3::new(0.0, 0.0, 50.0), Vec3::new(0.0, 1.0, 0.0), 60.0, aspect);
-    let film2 = render(camera2, &scene, width, height, background, &lights, ambient);
-    film2.save("image2.png").unwrap();
-
-
-    let lights = vec![
-    Light::new(
-        Vec3::new(-20.0, 40.0, 25.0),
-        0.6,
-    ),
-    Light::new(
-        Vec3::new(20.0, 40.0, 25.0),
-        0.6,
-    ),
-    ];
-
-    //create 3 diff spheres
-    let sphere1 = Sphere::new(
-        Vec3::new(-3.0, 4.0, 50.0), 
-        10.0, 
-        Color::new(1.0, 0.0, 0.0, 1.0), 
-        Transform::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, 0.0), Vec3::new(1.0, 1.0, 1.0)), 
-        Material::new(Color::new(1.0, 0.0, 0.0, 1.0), Color::new(0.0, 0.0, 0.0, 0.0), 0.0)
-    );
-    let sphere2 = Sphere::new(
-        Vec3::new(-4.0,  20.0, 70.0), 
-        10.0, 
-        Color::new(0.0, 1.0, 0.0, 1.0), 
-        Transform::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, 0.0), Vec3::new(1.0, 1.0, 1.0)),
-        Material::new(Color::new(0.0, 1.0, 0.0, 1.0), Color::new(0.0, 0.0, 0.0, 0.0), 0.0)
-    );
-    let sphere3 = Sphere::new(
-        Vec3::new(5.0, -3.0, 30.0), 
-        10.0, 
-        Color::new(0.0, 0.0, 1.0, 1.0), 
-        Transform::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, 0.0), Vec3::new(1.0, 1.0, 1.0)),
-        Material::new(Color::new(0.0, 0.0, 1.0, 1.0), Color::new(0.0, 0.0, 0.0, 0.0), 0.0)
-    );
-    let sphere4 = Sphere::new(
-        Vec3::new(-15.0, -3.0, 40.0), 
-        5.0, 
-        Color::new(0.0, 0.7, 0.5, 1.0), 
-        Transform::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, 0.0), Vec3::new(1.0, 1.0, 1.0)),
-        Material::new(Color::new(0.0, 0.7, 0.50, 1.0), Color::new(0.0, 0.0, 0.0, 0.0), 0.0)
-    );
+//     let camera2 = Camera::new(Vec3::new(10.0, 4.0, -6.0), Vec3::new(0.0, 0.0, 50.0), Vec3::new(0.0, 1.0, 0.0), 60.0, aspect);
+//     let film2 = render(camera2, &scene, width, height, background, &lights, ambient);
+//     film2.save("image2.png").unwrap();
 
 
-    let mut scene = Scene::new();
-    scene.add_shape(sphere1);
-    scene.add_shape(sphere2);
-    scene.add_shape(sphere3);
-    scene.add_shape(sphere4);
-    scene.add_shape(plane1);
+//     let lights = vec![
+//     Light::new(
+//         Vec3::new(-20.0, 40.0, 25.0),
+//         0.6,
+//     ),
+//     Light::new(
+//         Vec3::new(20.0, 40.0, 25.0),
+//         0.6,
+//     ),
+//     ];
 
-    let camera3 = Camera::new(Vec3::new(-10.0, -3.0, -2.0), Vec3::new(0.0, 0.0, 50.0), Vec3::new(0.0, 1.0, 0.0), 60.0, aspect);
-    let film3 = render(camera3, &scene, width, height, background, &lights, ambient);
-    film3.save("image3.png").unwrap();
-
-
-
-    //create 3 diff spheres
-    let sphere1 = Sphere::new(
-        Vec3::new(-3.0, 4.0, 50.0), 
-        10.0, 
-        Color::new(1.0, 0.0, 0.0, 1.0), 
-        Transform::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, 0.0), Vec3::new(1.0, 1.0, 1.0)), 
-        Material::new(Color::new(1.0, 0.0, 0.0, 1.0), Color::new(1.0, 1.0, 1.0, 1.0), 30.0)
-    );
-    let sphere2 = Sphere::new(
-        Vec3::new(-4.0,  20.0, 70.0), 
-        10.0, 
-        Color::new(1.0, 0.0, 0.0, 1.0), 
-        Transform::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, 0.0), Vec3::new(1.0, 1.0, 1.0)),
-        Material::new(Color::new(1.0, 0.0, 0.0, 1.0), Color::new(1.0, 1.0, 1.0, 1.0), 70.0)
-    );
-    let sphere3 = Sphere::new(
-        Vec3::new(5.0, -3.0, 30.0), 
-        10.0, 
-        Color::new(1.0, 0.0, 0.0, 1.0), 
-        Transform::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, 0.0), Vec3::new(1.0, 1.0, 1.0)),
-        Material::new(Color::new(1.0, 0.0, 0.0, 1.0), Color::new(1.0, 1.0, 1.0, 1.0), 200.0)
-    );
-    let sphere4 = Sphere::new(
-        Vec3::new(-15.0, -3.0, 40.0), 
-        5.0, 
-        Color::new(1.0, 0.0, 0.0, 1.0), 
-        Transform::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, 0.0), Vec3::new(1.0, 1.0, 1.0)),
-        Material::new(Color::new(1.0, 0.0, 0.0, 1.0), Color::new(1.0, 1.0, 1.0, 1.0), 1000.0)
-    );
+//     //create 3 diff spheres
+//     let sphere1 = Sphere::new(
+//         Vec3::new(-3.0, 4.0, 50.0), 
+//         10.0, 
+//         Color::new(1.0, 0.0, 0.0, 1.0), 
+//         Transform::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, 0.0), Vec3::new(1.0, 1.0, 1.0)), 
+//         Material::new(Color::new(1.0, 0.0, 0.0, 1.0), Color::new(0.0, 0.0, 0.0, 0.0), 0.0)
+//     );
+//     let sphere2 = Sphere::new(
+//         Vec3::new(-4.0,  20.0, 70.0), 
+//         10.0, 
+//         Color::new(0.0, 1.0, 0.0, 1.0), 
+//         Transform::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, 0.0), Vec3::new(1.0, 1.0, 1.0)),
+//         Material::new(Color::new(0.0, 1.0, 0.0, 1.0), Color::new(0.0, 0.0, 0.0, 0.0), 0.0)
+//     );
+//     let sphere3 = Sphere::new(
+//         Vec3::new(5.0, -3.0, 30.0), 
+//         10.0, 
+//         Color::new(0.0, 0.0, 1.0, 1.0), 
+//         Transform::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, 0.0), Vec3::new(1.0, 1.0, 1.0)),
+//         Material::new(Color::new(0.0, 0.0, 1.0, 1.0), Color::new(0.0, 0.0, 0.0, 0.0), 0.0)
+//     );
+//     let sphere4 = Sphere::new(
+//         Vec3::new(-15.0, -3.0, 40.0), 
+//         5.0, 
+//         Color::new(0.0, 0.7, 0.5, 1.0), 
+//         Transform::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, 0.0), Vec3::new(1.0, 1.0, 1.0)),
+//         Material::new(Color::new(0.0, 0.7, 0.50, 1.0), Color::new(0.0, 0.0, 0.0, 0.0), 0.0)
+//     );
 
 
-    let mut scene = Scene::new();
-    scene.add_shape(sphere1);
-    scene.add_shape(sphere2);
-    scene.add_shape(sphere3);
-    scene.add_shape(sphere4);
-    scene.add_shape(plane1);
+//     let mut scene = Scene::new();
+//     scene.add_shape(sphere1);
+//     scene.add_shape(sphere2);
+//     scene.add_shape(sphere3);
+//     scene.add_shape(sphere4);
+//     scene.add_shape(plane1);
 
-
-    let camera4 = Camera::new(Vec3::new(-10.0, 10.0, -2.0), Vec3::new(0.0, 0.0, 50.0), Vec3::new(0.0, 1.0, 0.0), 60.0, aspect);
-    let film4 = render(camera4, &scene, width, height, background, &lights, ambient);
-    film4.save("image4.png").unwrap();
+//     let camera3 = Camera::new(Vec3::new(-10.0, -3.0, -2.0), Vec3::new(0.0, 0.0, 50.0), Vec3::new(0.0, 1.0, 0.0), 60.0, aspect);
+//     let film3 = render(camera3, &scene, width, height, background, &lights, ambient);
+//     film3.save("image3.png").unwrap();
 
 
 
-    let vertices = vec![
-        Vec3::new(0.0, 0.0, 0.0),
-        Vec3::new(2.0, 0.0, 0.0),
-        Vec3::new(4.0, 0.0, 0.0),
-        Vec3::new(1.0, 1.8, 0.0),
-        Vec3::new(3.0, 1.8, 0.0),
-        Vec3::new(2.0, 3.6, 0.0),
-    ];
-
-    let normals = vec![Vec3::Z; 6];
-
-    let triangles = [
-        [0, 1, 3],
-        [1, 4, 3],
-        [1, 2, 4],
-        [3, 4, 5],
-    ];
-
-    let colors = [
-        Color::new(1.0, 0.0, 0.0, 1.0),
-        Color::new(0.0, 1.0, 0.0, 1.0),
-        Color::new(0.0, 0.0, 1.0, 1.0),
-        Color::new(1.0, 1.0, 0.0, 1.0),
-    ];
-
-    let mut scene = Scene::new();
-
-    for i in 0..4 {
-        let mesh = Polymesh::new(
-            vertices.clone(),
-            vec![triangles[i]],
-            normals.clone(),
-            colors[i],
-            Transform::new(
-                Vec3::ZERO,
-                Vec3::ZERO,
-                Vec3::ONE,
-            ),
-            Material::new(
-                colors[i],
-                Color::new(1.0, 1.0, 1.0, 1.0),
-                0.1,
-            ),
-        );
-
-        scene.add_shape(mesh);
-    }
-
-    // let mut scene = Scene::new();
-    // scene.add_shape(mesh);
-    scene.add_shape(plane1);
-
-    let camera5 = Camera::new(Vec3::new(2.0, 1.8, -10.0), Vec3::new(2.0, 1.8, 0.0), Vec3::new(0.0, 1.0, 0.0), 60.0, aspect);
-    let film5 = render(camera5, &scene, width, height, background, &lights, ambient);
-    film5.save("image5.png").unwrap();
+//     //create 3 diff spheres
+//     let sphere1 = Sphere::new(
+//         Vec3::new(-3.0, 4.0, 50.0), 
+//         10.0, 
+//         Color::new(1.0, 0.0, 0.0, 1.0), 
+//         Transform::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, 0.0), Vec3::new(1.0, 1.0, 1.0)), 
+//         Material::new(Color::new(1.0, 0.0, 0.0, 1.0), Color::new(1.0, 1.0, 1.0, 1.0), 30.0)
+//     );
+//     let sphere2 = Sphere::new(
+//         Vec3::new(-4.0,  20.0, 70.0), 
+//         10.0, 
+//         Color::new(1.0, 0.0, 0.0, 1.0), 
+//         Transform::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, 0.0), Vec3::new(1.0, 1.0, 1.0)),
+//         Material::new(Color::new(1.0, 0.0, 0.0, 1.0), Color::new(1.0, 1.0, 1.0, 1.0), 70.0)
+//     );
+//     let sphere3 = Sphere::new(
+//         Vec3::new(5.0, -3.0, 30.0), 
+//         10.0, 
+//         Color::new(1.0, 0.0, 0.0, 1.0), 
+//         Transform::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, 0.0), Vec3::new(1.0, 1.0, 1.0)),
+//         Material::new(Color::new(1.0, 0.0, 0.0, 1.0), Color::new(1.0, 1.0, 1.0, 1.0), 200.0)
+//     );
+//     let sphere4 = Sphere::new(
+//         Vec3::new(-15.0, -3.0, 40.0), 
+//         5.0, 
+//         Color::new(1.0, 0.0, 0.0, 1.0), 
+//         Transform::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, 0.0), Vec3::new(1.0, 1.0, 1.0)),
+//         Material::new(Color::new(1.0, 0.0, 0.0, 1.0), Color::new(1.0, 1.0, 1.0, 1.0), 1000.0)
+//     );
 
 
-let pyramid = make_large_pyramid();
-
-let mut pyramid_scene = Scene::new();
-pyramid_scene.add_shape(pyramid);
-
-let pyramid_camera = Camera::new(
-    Vec3::new(12.0, 8.0, 14.0),
-    Vec3::new(0.0, 3.0, 0.0),
-    Vec3::Y,
-    60.0,
-    aspect,
-);
-
-let pyramid_film = render(
-    pyramid_camera,
-    &pyramid_scene,
-    width,
-    height,
-    background,
-    &lights,
-    ambient,
-);
-
-pyramid_film.save("large_pyramid.png").unwrap();
-
-let test_lights = vec![
-    Light::new(Vec3::new(-8.0, 4.0, 8.0), 1.5),
-    Light::new(Vec3::new(8.0, 1.0, 3.0), 0.4),
-];
+//     let mut scene = Scene::new();
+//     scene.add_shape(sphere1);
+//     scene.add_shape(sphere2);
+//     scene.add_shape(sphere3);
+//     scene.add_shape(sphere4);
+//     scene.add_shape(plane1);
 
 
-let smooth_mesh = make_smooth_test_mesh();
-
-let mut smooth_scene = Scene::new();
-smooth_scene.add_shape(smooth_mesh);
-
-let smooth_camera = Camera::new(
-    Vec3::new(6.0, 2.0, 8.0),
-    Vec3::new(0.0, 0.0, 2.5),
-    Vec3::Y,
-    60.0,
-    aspect,
-);
-
-let smooth_film = render(
-    smooth_camera,
-    &smooth_scene,
-    width,
-    height,
-    background,
-    &test_lights,
-    ambient,
-);
-
-smooth_film.save("smooth_test.png").unwrap();
+//     let camera4 = Camera::new(Vec3::new(-10.0, 10.0, -2.0), Vec3::new(0.0, 0.0, 50.0), Vec3::new(0.0, 1.0, 0.0), 60.0, aspect);
+//     let film4 = render(camera4, &scene, width, height, background, &lights, ambient);
+//     film4.save("image4.png").unwrap();
 
 
-// println!("Reading OBJ...");
 
-// let obj_text = std::fs::read_to_string("vase_on_table.obj")
-//     .expect("Could not read OBJ file");
+//     let vertices = vec![
+//         Vec3::new(0.0, 0.0, 0.0),
+//         Vec3::new(2.0, 0.0, 0.0),
+//         Vec3::new(4.0, 0.0, 0.0),
+//         Vec3::new(1.0, 1.8, 0.0),
+//         Vec3::new(3.0, 1.8, 0.0),
+//         Vec3::new(2.0, 3.6, 0.0),
+//     ];
 
-// let mtl_text = std::fs::read_to_string("vase_on_table.mtl").unwrap();
+//     let normals = vec![Vec3::Z; 6];
 
-// let start = std::time::Instant::now();
-// let obj_mesh = load_obj(&obj_text, &mtl_text);
+//     let triangles = [
+//         [0, 1, 3],
+//         [1, 4, 3],
+//         [1, 2, 4],
+//         [3, 4, 5],
+//     ];
 
-// let obj_lights = vec![
-//     Light::new(Vec3::new(-0.0, 15.0, -10.0), 1.5),
-//     Light::new(Vec3::new(-8.0, 8.0, -5.0), 0.8),
+//     let colors = [
+//         Color::new(1.0, 0.0, 0.0, 1.0),
+//         Color::new(0.0, 1.0, 0.0, 1.0),
+//         Color::new(0.0, 0.0, 1.0, 1.0),
+//         Color::new(1.0, 1.0, 0.0, 1.0),
+//     ];
+
+//     let mut scene = Scene::new();
+
+//     for i in 0..4 {
+//         let mesh = Polymesh::new(
+//             vertices.clone(),
+//             vec![triangles[i]],
+//             normals.clone(),
+//             colors[i],
+//             Transform::new(
+//                 Vec3::ZERO,
+//                 Vec3::ZERO,
+//                 Vec3::ONE,
+//             ),
+//             Material::new(
+//                 colors[i],
+//                 Color::new(1.0, 1.0, 1.0, 1.0),
+//                 0.1,
+//             ),
+//         );
+
+//         scene.add_shape(mesh);
+//     }
+
+//     // let mut scene = Scene::new();
+//     // scene.add_shape(mesh);
+//     scene.add_shape(plane1);
+
+//     let camera5 = Camera::new(Vec3::new(2.0, 1.8, -10.0), Vec3::new(2.0, 1.8, 0.0), Vec3::new(0.0, 1.0, 0.0), 60.0, aspect);
+//     let film5 = render(camera5, &scene, width, height, background, &lights, ambient);
+//     film5.save("image5.png").unwrap();
+
+
+// let pyramid = make_large_pyramid();
+
+// let mut pyramid_scene = Scene::new();
+// pyramid_scene.add_shape(pyramid);
+
+// let pyramid_camera = Camera::new(
+//     Vec3::new(12.0, 8.0, 14.0),
+//     Vec3::new(0.0, 3.0, 0.0),
+//     Vec3::Y,
+//     60.0,
+//     aspect,
+// );
+
+// let pyramid_film = render(
+//     pyramid_camera,
+//     &pyramid_scene,
+//     width,
+//     height,
+//     background,
+//     &lights,
+//     ambient,
+// );
+
+// pyramid_film.save("large_pyramid.png").unwrap();
+
+// let test_lights = vec![
+//     Light::new(Vec3::new(-8.0, 4.0, 8.0), 1.5),
+//     Light::new(Vec3::new(8.0, 1.0, 3.0), 0.4),
 // ];
 
-// println!("OBJ loaded in {:?}", start.elapsed());
-// println!("Starting render...");
+
+// let smooth_mesh = make_smooth_test_mesh();
+
+// let mut smooth_scene = Scene::new();
+// smooth_scene.add_shape(smooth_mesh);
+
+// let smooth_camera = Camera::new(
+//     Vec3::new(6.0, 2.0, 8.0),
+//     Vec3::new(0.0, 0.0, 2.5),
+//     Vec3::Y,
+//     60.0,
+//     aspect,
+// );
+
+// let smooth_film = render(
+//     smooth_camera,
+//     &smooth_scene,
+//     width,
+//     height,
+//     background,
+//     &test_lights,
+//     ambient,
+// );
+
+// smooth_film.save("smooth_test.png").unwrap();
 
 
-// let mut obj_scene = Scene::new();
+// // println!("Reading OBJ...");
 
-// for (name, mesh) in obj_mesh {
-//     println!("Adding {}", name);
-//     obj_scene.add_shape(mesh);
-// }
+// // let obj_text = std::fs::read_to_string("vase_on_table.obj")
+// //     .expect("Could not read OBJ file");
+
+// // let mtl_text = std::fs::read_to_string("vase_on_table.mtl").unwrap();
+
+// // let start = std::time::Instant::now();
+// // let obj_mesh = load_obj(&obj_text, &mtl_text);
+
+// // let obj_lights = vec![
+// //     Light::new(Vec3::new(-0.0, 15.0, -10.0), 1.5),
+// //     Light::new(Vec3::new(-8.0, 8.0, -5.0), 0.8),
+// // ];
+
+// // println!("OBJ loaded in {:?}", start.elapsed());
+// // println!("Starting render...");
 
 
-// // let obj_camera = Camera::new(
-// //     Vec3::new(10.0, 7.0, 0.0), // camera in front
-// //     Vec3::new(0.0, 3.0, 0.0),   // look toward vase/table
+// // let mut obj_scene = Scene::new();
+
+// // for (name, mesh) in obj_mesh {
+// //     println!("Adding {}", name);
+// //     obj_scene.add_shape(mesh);
+// // }
+
+
+// // // let obj_camera = Camera::new(
+// // //     Vec3::new(10.0, 7.0, 0.0), // camera in front
+// // //     Vec3::new(0.0, 3.0, 0.0),   // look toward vase/table
+// // //     Vec3::Y,
+// // //     45.0,
+// // //     aspect,
+// // // );
+
+// // let target = Vec3::new(0.0, 3.0, 0.0);
+
+// // let camera_front = Camera::new(
+// //     Vec3::new(10.0, 7.0, 0.0),
+// //     target,
 // //     Vec3::Y,
 // //     45.0,
 // //     aspect,
 // // );
 
-// let target = Vec3::new(0.0, 3.0, 0.0);
+// // let camera_left = Camera::new(
+// //     Vec3::new(7.0, 7.0, 7.0),
+// //     target,
+// //     Vec3::Y,
+// //     45.0,
+// //     aspect,
+// // );
 
-// let camera_front = Camera::new(
-//     Vec3::new(10.0, 7.0, 0.0),
-//     target,
+// // let camera_right = Camera::new(
+// //     Vec3::new(7.0, 7.0, -7.0),
+// //     target,
+// //     Vec3::Y,
+// //     45.0,
+// //     aspect,
+// // );
+
+
+// // for (index, camera) in [
+// //     camera_front,
+// //     camera_left,
+// //     camera_right,
+// // ]
+// // .into_iter()
+// // .enumerate()
+// // {
+// //     let film = render(
+// //         camera,
+// //         &obj_scene,
+// //         640,
+// //         480,
+// //         background,
+// //         &obj_lights,
+// //         Color::new(0.25, 0.25 ,0.25, 1.0)
+// //     );
+
+// //     let filename = format!("vase_angle_{}.png", index + 1);
+// //     film.save(&filename).unwrap();
+// //     println!("Rendered an image");
+// // }
+
+
+// // println!("Render finished");
+
+// // // obj_film.save("obj_test.png").unwrap();
+
+// let width = 1024;
+// let height = 768;
+// let aspect = width as f32 / height as f32;
+
+// let background = Color::new(
+//     0.0, 0.0, 0.0, 1.0
+// );
+
+// // Load the Earth texture
+// let earth_image = image::open("earth-map.jpg")
+//     .expect("Could not open earth-map.jpg")
+//     .to_rgb8();
+
+// // White base color so the texture colors show correctly
+// let earth_material = Material::new(
+//     Color::new(1.0, 1.0, 1.0, 1.0),
+//     Color::new(0.1, 0.1, 0.1, 1.0),
+//     64.0,
+// );
+
+// let earth = Sphere::new(
+//     Vec3::ZERO,
+//     5.0,
+//     Color::new(1.0, 1.0, 1.0, 1.0),
+//     Transform::new(
+//         Vec3::ZERO,
+//         Vec3::ZERO,
+//         Vec3::ONE,
+//     ),
+//     earth_material,
+// )
+// .with_texture(earth_image);
+
+// let mut earth_scene = Scene::new();
+// earth_scene.add_shape(earth);
+
+// // Your front axis is X
+// let earth_camera = Camera::new(
+//     Vec3::new(12.0, 4.0, 8.0),
+//     Vec3::ZERO,
 //     Vec3::Y,
-//     45.0,
+//     50.0,
 //     aspect,
 // );
 
-// let camera_left = Camera::new(
-//     Vec3::new(7.0, 7.0, 7.0),
-//     target,
+// let lights = vec![
+//     Light::new(
+//         Vec3::new(10.0, 10.0, 5.0),
+//         1.5,
+//     ),
+// ];
+
+// let ambient = Color::new(
+//     0.15, 0.15, 0.15, 1.0
+// );
+
+// let lights = vec![
+//     Light::new(Vec3::new(18.0, 8.0, 6.0), 1.4),
+//     Light::new(Vec3::new(12.0, -4.0, -8.0), 0.4),
+// ];
+
+
+// let earth_film = render(
+//     earth_camera,
+//     &earth_scene,
+//     width,
+//     height,
+//     background,
+//     &lights,
+//     ambient,
+// );
+
+// earth_film.save("earth_test.png").unwrap();
+
+
+
+
+
+// // Your front axis is X
+// let earth_camera = Camera::new(
+//     Vec3::new(12.0, 0.0, 0.0),
+//     Vec3::ZERO,
 //     Vec3::Y,
-//     45.0,
+//     50.0,
 //     aspect,
 // );
 
-// let camera_right = Camera::new(
-//     Vec3::new(7.0, 7.0, -7.0),
-//     target,
-//     Vec3::Y,
-//     45.0,
-//     aspect,
-// );
 
+// let earth_image = image::open("earth-map.jpg")
+//     .expect("Could not open earth-map.jpg")
+//     .to_rgb8();
 
-// for (index, camera) in [
-//     camera_front,
-//     camera_left,
-//     camera_right,
-// ]
-// .into_iter()
-// .enumerate()
-// {
-//     let film = render(
-//         camera,
-//         &obj_scene,
-//         640,
-//         480,
-//         background,
-//         &obj_lights,
-//         Color::new(0.25, 0.25 ,0.25, 1.0)
-//     );
+// let earth = Sphere::new(
+//     Vec3::ZERO,
+//     2.5,
+//     Color::new(1.0, 1.0, 1.0, 1.0),
+//     Transform::new(
+//         Vec3::ZERO,
+//         Vec3::ZERO,
+//         Vec3::ONE,
+//     ),
+//     earth_material,
+// )
+// .with_texture(earth_image);
 
-//     let filename = format!("vase_angle_{}.png", index + 1);
-//     film.save(&filename).unwrap();
-//     println!("Rendered an image");
+// //add starssss
+// fn next_random(seed: &mut u32) -> f32 {
+//     *seed = seed
+//         .wrapping_mul(1_664_525)
+//         .wrapping_add(1_013_904_223);
+
+//     *seed as f32 / u32::MAX as f32
 // }
 
+// fn add_starfield(scene: &mut Scene) {
+//     let mut seed = 12345;
 
-// println!("Render finished");
+//     let white = Color::new(1.0, 1.0, 1.0, 1.0);
 
-// // obj_film.save("obj_test.png").unwrap();
+//     let star_material = Material::new(
+//         white,
+//         white,
+//         16.0,
+//     );
 
-let width = 1024;
-let height = 768;
-let aspect = width as f32 / height as f32;
+//     for _ in 0..500 {
+//         // Your camera is on the positive X side,
+//         // so place stars behind the Earth at negative X.
+//         let x = -100.0;
 
-let background = Color::new(
-    0.0, 0.0, 0.0, 1.0
-);
+//         let y = next_random(&mut seed) * 240.0 - 120.0;
+//         let z = next_random(&mut seed) * 320.0 - 160.0;
 
-// Load the Earth texture
-let earth_image = image::open("earth-map.jpg")
-    .expect("Could not open earth-map.jpg")
-    .to_rgb8();
+//         let radius = 0.20 + next_random(&mut seed) * 0.25;
 
-// White base color so the texture colors show correctly
-let earth_material = Material::new(
-    Color::new(1.0, 1.0, 1.0, 1.0),
-    Color::new(0.1, 0.1, 0.1, 1.0),
-    64.0,
-);
+//         let star = Sphere::new(
+//             Vec3::new(x, y, z),
+//             radius,
+//             white,
+//             Transform::new(
+//                 Vec3::ZERO,
+//                 Vec3::ZERO,
+//                 Vec3::ONE,
+//             ),
+//             star_material,
+//         );
 
-let earth = Sphere::new(
-    Vec3::ZERO,
-    5.0,
-    Color::new(1.0, 1.0, 1.0, 1.0),
-    Transform::new(
-        Vec3::ZERO,
-        Vec3::ZERO,
-        Vec3::ONE,
-    ),
-    earth_material,
-)
-.with_texture(earth_image);
+//         scene.add_shape(star);
+//     }
+// }
 
-let mut earth_scene = Scene::new();
-earth_scene.add_shape(earth);
+// let mut earth_scene = Scene::new();
 
-// Your front axis is X
-let earth_camera = Camera::new(
-    Vec3::new(12.0, 4.0, 8.0),
-    Vec3::ZERO,
-    Vec3::Y,
-    50.0,
-    aspect,
-);
-
-let lights = vec![
-    Light::new(
-        Vec3::new(10.0, 10.0, 5.0),
-        1.5,
-    ),
-];
-
-let ambient = Color::new(
-    0.15, 0.15, 0.15, 1.0
-);
-
-let lights = vec![
-    Light::new(Vec3::new(18.0, 8.0, 6.0), 1.4),
-    Light::new(Vec3::new(12.0, -4.0, -8.0), 0.4),
-];
+// earth_scene.add_shape(earth);
+// add_starfield(&mut earth_scene);
 
 
-let earth_film = render(
-    earth_camera,
-    &earth_scene,
-    width,
-    height,
-    background,
-    &lights,
-    ambient,
-);
+// let background = Color::new(
+//     0.0, 0.0, 0.0, 1.0
+// );
 
-earth_film.save("earth_test.png").unwrap();
+// let ambient = Color::new(
+//     0.3, 0.3, 0.3, 1.0
+// );
 
-
-
+// let lights = vec![
+//     Light::new(Vec3::new(18.0, 8.0, 6.0), 1.4),
+//     Light::new(Vec3::new(12.0, -4.0, -8.0), 0.4),
+// ];
 
 
-// Your front axis is X
-let earth_camera = Camera::new(
-    Vec3::new(12.0, 0.0, 0.0),
-    Vec3::ZERO,
-    Vec3::Y,
-    50.0,
-    aspect,
-);
+// let earth_film = render(
+//     earth_camera,
+//     &earth_scene,
+//     width,
+//     height,
+//     background,
+//     &lights,
+//     ambient,
+// );
 
-
-let earth_image = image::open("earth-map.jpg")
-    .expect("Could not open earth-map.jpg")
-    .to_rgb8();
-
-let earth = Sphere::new(
-    Vec3::ZERO,
-    2.5,
-    Color::new(1.0, 1.0, 1.0, 1.0),
-    Transform::new(
-        Vec3::ZERO,
-        Vec3::ZERO,
-        Vec3::ONE,
-    ),
-    earth_material,
-)
-.with_texture(earth_image);
-
-//add starssss
-fn next_random(seed: &mut u32) -> f32 {
-    *seed = seed
-        .wrapping_mul(1_664_525)
-        .wrapping_add(1_013_904_223);
-
-    *seed as f32 / u32::MAX as f32
-}
-
-fn add_starfield(scene: &mut Scene) {
-    let mut seed = 12345;
-
-    let white = Color::new(1.0, 1.0, 1.0, 1.0);
-
-    let star_material = Material::new(
-        white,
-        white,
-        16.0,
-    );
-
-    for _ in 0..500 {
-        // Your camera is on the positive X side,
-        // so place stars behind the Earth at negative X.
-        let x = -100.0;
-
-        let y = next_random(&mut seed) * 240.0 - 120.0;
-        let z = next_random(&mut seed) * 320.0 - 160.0;
-
-        let radius = 0.20 + next_random(&mut seed) * 0.25;
-
-        let star = Sphere::new(
-            Vec3::new(x, y, z),
-            radius,
-            white,
-            Transform::new(
-                Vec3::ZERO,
-                Vec3::ZERO,
-                Vec3::ONE,
-            ),
-            star_material,
-        );
-
-        scene.add_shape(star);
-    }
-}
-
-let mut earth_scene = Scene::new();
-
-earth_scene.add_shape(earth);
-add_starfield(&mut earth_scene);
-
-
-let background = Color::new(
-    0.0, 0.0, 0.0, 1.0
-);
-
-let ambient = Color::new(
-    0.3, 0.3, 0.3, 1.0
-);
-
-let lights = vec![
-    Light::new(Vec3::new(18.0, 8.0, 6.0), 1.4),
-    Light::new(Vec3::new(12.0, -4.0, -8.0), 0.4),
-];
-
-
-let earth_film = render(
-    earth_camera,
-    &earth_scene,
-    width,
-    height,
-    background,
-    &lights,
-    ambient,
-);
-
-earth_film.save("earth_test_with_stars.png").unwrap();
+// earth_film.save("earth_test_with_stars.png").unwrap();
 
 
 }
