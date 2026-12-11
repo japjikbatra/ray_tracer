@@ -28,7 +28,7 @@ impl Light{
         }
     }
 
-    //area light constructor
+    //rect area light constructor
     pub fn area(center: Vec3, half_width: Vec3, half_height: Vec3, intensity: f32, samples_dimension: u32) -> Self {
         Self {
             pos: center,
@@ -45,6 +45,40 @@ impl Light{
 
     pub fn get_intensity(&self) -> f32{
         self.intensity
+    }
+
+    //add method to sample points in the rect area light
+    pub fn sample_points(&self) -> Vec<Vec3> {
+        //if it is a point light, just sample once in its position
+        if self.samples_dimension == 1 || (self.u_axis == Vec3::ZERO && self.v_axis == Vec3::ZERO){
+            return vec![self.pos];
+        }
+
+        //if not, get dimension
+        let n = self.samples_dimension;
+        let mut points = Vec::new();
+
+        //for the grid
+        for j in 0..n {
+            for i in 0..n {
+                //get random u, v (random position within the current grid cell 0.0-1.0)
+                let random_u = rand::random::<f32>();
+                let random_v = rand::random::<f32>();
+
+                //convert coordiante to range -1 to 1 (b/c image the center being the "point light")
+                //normalize, scale by 2, and shift down
+                let u = 2.0 * ((i as f32 + random_u) / n as f32) - 1.0; //horizontally
+                let v = 2.0 * ((j as f32 + random_v) / n as f32) - 1.0; //vertically
+
+                //then sample the point --> make it into a point on the rect light to "point light" from
+                let sample_point = self.pos + u * self.u_axis + v * self.v_axis;
+
+                //add it to the points list/collection/vector
+                points.push(sample_point);
+            }
+        }
+        //return the points
+        points
     }
 }
 
