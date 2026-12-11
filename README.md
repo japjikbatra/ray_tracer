@@ -1,6 +1,6 @@
 # Final Project
 
-Project D: distributed ray tracing, soft shadows, depth of field, and glossy reflection
+Project D: distributed ray tracing, soft shadows, depth of field
 
 ## Running Instructions
 
@@ -15,6 +15,8 @@ scene.rs: added rectanglear area light to light struct
 camera.rs: 
  - added depth of fielld and focus distance to camera struct.  
  - added a camera_ray_with_dof method to calculate the multiple rays shooting out of camera lens a random angles to the same focus point
+ main.rs
+ - testing of code and producing images
 
 ## Lectures this project builds off of: 
 Refraction, Shadows, Mesh Rendering, Ray Tracing

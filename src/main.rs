@@ -243,168 +243,327 @@ fn main() {
     scene.add_shape(sphere4);
     scene.add_shape(plane1);
 
-    let camera1 = Camera::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, 50.0), Vec3::new(0.0, 1.0, 0.0), 60.0, aspect);
-    let film1 = render(camera1, &scene, width, height, background, &lights, ambient);
-    film1.save("image1.png").unwrap();
+
+    
+    // let sample_counts = [1, 2, 4, 8];
+
+    // for samples_per_side in sample_counts {
+    //     let strip_lights = vec![
+    //         Light::area(
+    //             Vec3::new(0.0, 40.0, 25.0), // same center
+    //             Vec3::new(4.0, 0.0, 0.0),   // same width
+    //             Vec3::new(0.0, 0.0, 4.0),   // same height
+    //             1.2,                        // same intensity
+    //             samples_per_side,
+    //         ),
+    //     ];
+
+    //     let strip_camera = Camera::new(
+    //         Vec3::new(0.0, 0.0, 0.0),
+    //         Vec3::new(0.0, 0.0, 50.0),
+    //         Vec3::new(0.0, 1.0, 0.0),
+    //         60.0,
+    //         aspect,
+    //     );
+
+    //     // Use the regular renderer so we isolate
+    //     // area-light sampling from camera sampling.
+    //     let strip_film = render(
+    //         strip_camera,
+    //         &scene,
+    //         width,
+    //         height,
+    //         background,
+    //         &strip_lights,
+    //         ambient,
+    //     );
+
+    //     let filename = format!(
+    //         "soft_shadow_{}x{}.png",
+    //         samples_per_side,
+    //         samples_per_side
+    //     );
+
+    //     strip_film.save(&filename).unwrap();
+    // }
+
+
+    // let camera1 = Camera::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, 50.0), Vec3::new(0.0, 1.0, 0.0), 60.0, aspect);
+    // let film1 = render(camera1, &scene, width, height, background, &lights, ambient);
+    // film1.save("image1.png").unwrap();
 
     
 
-    let camera1_aa = Camera::new(
-        Vec3::new(0.0, 0.0, 0.0),
-        Vec3::new(0.0, 0.0, 50.0),
-        Vec3::new(0.0, 1.0, 0.0),
-        60.0,
-        aspect,
-    );
+    // let camera1_aa = Camera::new(
+    //     Vec3::new(0.0, 0.0, 0.0),
+    //     Vec3::new(0.0, 0.0, 50.0),
+    //     Vec3::new(0.0, 1.0, 0.0),
+    //     60.0,
+    //     aspect,
+    // );
 
-    let film1_aa = render_with_samples(
-        camera1_aa,
-        &scene,
-        width,
-        height,
-        background,
-        &lights,
-        ambient,
-        16,
-    );
+    // let film1_aa = render_with_samples(
+    //     camera1_aa,
+    //     &scene,
+    //     width,
+    //     height,
+    //     background,
+    //     &lights,
+    //     ambient,
+    //     16,
+    // );
 
-    film1_aa.save("spheres_4.png").unwrap();
-
-
-    //rect area light testing
-    let soft_lights = vec![
-        Light::area(
-            Vec3::new(-20.0, 40.0, 25.0),
-            Vec3::new(4.0, 0.0, 0.0),
-            Vec3::new(0.0, 0.0, 4.0),
-            0.6,
-            8,
-        ),
-        Light::area(
-            Vec3::new(20.0, 40.0, 25.0),
-            Vec3::new(4.0, 0.0, 0.0),
-            Vec3::new(0.0, 0.0, 4.0),
-            0.6,
-            8,
-        ),
-    ];
-
-    let ambient = Color::new(
-        0.1,
-        0.1,
-        0.1,
-        1.0,
-    );
+    // film1_aa.save("spheres_4.png").unwrap();
 
 
+    // //rect area light testing
+    // let soft_lights = vec![
+    //     Light::area(
+    //         Vec3::new(-20.0, 40.0, 25.0),
+    //         Vec3::new(4.0, 0.0, 0.0),
+    //         Vec3::new(0.0, 0.0, 4.0),
+    //         0.6,
+    //         8,
+    //     ),
+    //     Light::area(
+    //         Vec3::new(20.0, 40.0, 25.0),
+    //         Vec3::new(4.0, 0.0, 0.0),
+    //         Vec3::new(0.0, 0.0, 4.0),
+    //         0.6,
+    //         8,
+    //     ),
+    // ];
 
-    // Soft-shadow version
-    let camera_soft = Camera::new(
-        Vec3::new(0.0, 0.0, 0.0),
-        Vec3::new(0.0, 0.0, 50.0),
-        Vec3::new(0.0, 1.0, 0.0),
-        60.0,
-        aspect,
-    );
+    // let ambient = Color::new(
+    //     0.1,
+    //     0.1,
+    //     0.1,
+    //     1.0,
+    // );
 
-    let soft_film = render(
-        camera_soft,
-        &scene,
-        width,
-        height,
-        background,
-        &soft_lights,
-        ambient,
-    );
 
-    soft_film
-        .save("spheres_soft_shadows.png")
-        .unwrap();   
+
+    // // Soft-shadow version
+    // let camera_soft = Camera::new(
+    //     Vec3::new(0.0, 0.0, 0.0),
+    //     Vec3::new(0.0, 0.0, 50.0),
+    //     Vec3::new(0.0, 1.0, 0.0),
+    //     60.0,
+    //     aspect,
+    // );
+
+    // let soft_film = render(
+    //     camera_soft,
+    //     &scene,
+    //     width,
+    //     height,
+    //     background,
+    //     &soft_lights,
+    //     ambient,
+    // );
+
+    // soft_film
+    //     .save("spheres_soft_shadows.png")
+    //     .unwrap();   
 
 
         
-    
-    //depth of field stuff
-    let camera_dof = Camera::new(
+    // //depth of field stuff
+
+    // let lights = vec![
+    // Light::new(
+    //     Vec3::new(-20.0, 40.0, 25.0),
+    //     0.6,
+    // ),
+    // Light::new(
+    //     Vec3::new(20.0, 40.0, 25.0),
+    //     0.6,
+    // ),
+    // ];
+
+    // let ambient = Color::new(
+    //     0.1,
+    //     0.1,
+    //     0.1,
+    //     1.0,
+    // );
+
+
+    // let camera_dof = Camera::new(
+    //     Vec3::new(0.0, 0.0, 0.0),
+    //     Vec3::new(0.0, 0.0, 50.0),
+    //     Vec3::new(0.0, 1.0, 0.0),
+    //     60.0,
+    //     aspect,
+    // ).with_depth_of_field(
+    //     0.4,  // lens radius
+    //     50.0, // focus distance
+    // );
+
+    // let film_dof = render_with_samples(
+    //     camera_dof,
+    //     &scene,
+    //     width,
+    //     height,
+    //     background,
+    //     &lights,
+    //     ambient,
+    //     64,
+    // );
+
+    // film_dof
+    //     .save("spheres_dof_1.png")
+    //     .unwrap();
+
+
+
+    // let camera_dof = Camera::new(
+    //     Vec3::new(0.0, 0.0, 0.0),
+    //     Vec3::new(0.0, 0.0, 50.0),
+    //     Vec3::new(0.0, 1.0, 0.0),
+    //     60.0,
+    //     aspect,
+    // ).with_depth_of_field(
+    //     0.4,  // lens radius
+    //     30.0, // focus distance
+    // );
+
+    // let film_dof = render_with_samples(
+    //     camera_dof,
+    //     &scene,
+    //     width,
+    //     height,
+    //     background,
+    //     &lights,
+    //     ambient,
+    //     64,
+    // );
+
+    // film_dof
+    //     .save("spheres_dof_2.png")
+    //     .unwrap();
+
+
+    // let camera_dof = Camera::new(
+    //     Vec3::new(0.0, 0.0, 0.0),
+    //     Vec3::new(0.0, 0.0, 50.0),
+    //     Vec3::new(0.0, 1.0, 0.0),
+    //     60.0,
+    //     aspect,
+    // ).with_depth_of_field(
+    //     0.4,  // lens radius
+    //     70.0, // focus distance
+    // );
+
+    // let film_dof = render_with_samples(
+    //     camera_dof,
+    //     &scene,
+    //     width,
+    //     height,
+    //     background,
+    //     &lights,
+    //     ambient,
+    //     64,
+    // );
+
+    // film_dof
+    //     .save("spheres_dof_3.png")
+    //     .unwrap();
+
+
+
+    let width = 1024;
+    let height = 768;
+    let aspect = width as f32 / height as f32;
+
+    // false = quick preview
+    // true  = final-quality hero image
+    let final_quality = false;
+
+    let (
+        width,
+        height,
+        pixel_samples,
+        light_samples_per_side,
+        output_file,
+    ) = if final_quality {
+        (
+            1024u32,
+            768u32,
+            64u32, // camera/lens samples per pixel
+            8u32,  // 8 x 8 area-light samples
+            "hero_final.png",
+        )
+    } else {
+        (
+            512u32,
+            384u32,
+            16u32, // faster preview
+            4u32,  // 4 x 4 area-light samples
+            "hero_quick.png",
+        )
+    };
+
+    let aspect = width as f32 / height as f32;
+
+    scene.add_shape(plane1);
+
+    let hero_lights = vec![
+        Light::area(
+            Vec3::new(0.0, 40.0, 25.0), // light center
+            Vec3::new(4.0, 0.0, 0.0),   // half-width
+            Vec3::new(0.0, 0.0, 4.0),   // half-height
+            1.2,                         // intensity
+            light_samples_per_side,
+        ),
+    ];
+
+    let hero_camera = Camera::new(
         Vec3::new(0.0, 0.0, 0.0),
         Vec3::new(0.0, 0.0, 50.0),
         Vec3::new(0.0, 1.0, 0.0),
         60.0,
         aspect,
-    ).with_depth_of_field(
-        1.0,  // lens radius
-        50.0, // focus distance
+    )
+    .with_depth_of_field(
+        0.35, // lens radius
+        70.0, // focus distance; focuses on the green sphere
     );
 
-    let film_dof = render_with_samples(
-        camera_dof,
+    let hero_film = render_with_samples(
+        hero_camera,
         &scene,
         width,
         height,
         background,
-        &lights,
+        &hero_lights,
         ambient,
-        16,
+        pixel_samples,
     );
 
-    film_dof
-        .save("spheres_dof_1.png")
-        .unwrap();
+    hero_film.save(output_file).unwrap();
+
+    println!("Saved {}", output_file);
+
+    // Temporarily stop before rendering all your old test scenes
+    return;
 
 
 
-    let camera_dof = Camera::new(
-        Vec3::new(0.0, 0.0, 0.0),
-        Vec3::new(0.0, 0.0, 50.0),
-        Vec3::new(0.0, 1.0, 0.0),
-        60.0,
-        aspect,
-    ).with_depth_of_field(
-        1.0,  // lens radius
-        30.0, // focus distance
-    );
-
-    let film_dof = render_with_samples(
-        camera_dof,
-        &scene,
-        width,
-        height,
-        background,
-        &lights,
-        ambient,
-        16,
-    );
-
-    film_dof
-        .save("spheres_dof_2.png")
-        .unwrap();
 
 
-    let camera_dof = Camera::new(
-        Vec3::new(0.0, 0.0, 0.0),
-        Vec3::new(0.0, 0.0, 50.0),
-        Vec3::new(0.0, 1.0, 0.0),
-        60.0,
-        aspect,
-    ).with_depth_of_field(
-        1.0,  // lens radius
-        70.0, // focus distance
-    );
 
-    let film_dof = render_with_samples(
-        camera_dof,
-        &scene,
-        width,
-        height,
-        background,
-        &lights,
-        ambient,
-        16,
-    );
 
-    film_dof
-        .save("spheres_dof_3.png")
-        .unwrap();
+
+
+
+
+
+
+
+
+
+
 
 
 
