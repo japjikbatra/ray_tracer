@@ -65,7 +65,7 @@ impl Light{
                 let random_u = rand::random::<f32>();
                 let random_v = rand::random::<f32>();
 
-                //convert coordiante to range -1 to 1 (b/c image the center being the "point light")
+                //convert coordiante to range -1 to 1 (b/c image the center being the "point light") --> could also do [0,1]
                 //normalize, scale by 2, and shift down
                 let u = 2.0 * ((i as f32 + random_u) / n as f32) - 1.0; //horizontally
                 let v = 2.0 * ((j as f32 + random_v) / n as f32) - 1.0; //vertically
