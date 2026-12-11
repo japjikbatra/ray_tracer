@@ -53,6 +53,60 @@ impl Camera{
         // origin direction (not normalized) --> now normalized
     }
 
+    //a function to incorporate depth of field if we choose to (like that things we did with the texture mapping?)
+    pub fn with_depth_of_field(mut self, lens_radius: f32, focus_distance: f32) -> Self {
+        assert!(lens_radius >= 0.0);
+        assert!(focus_distance > 0.0);
+
+        self.lens_radius = lens_radius;
+        self.focus_distance = focus_distance;
+
+        self
+    }
+
+
+    //had some ai help here but essentially create a pinhole ray, find where it intersets with the focus plane, 
+    //pick a random point on lens and aim a ray oroginating from that random point to the same focus point --> helps create a blur
+    pub fn camera_ray_with_dof(&self, s: f32, t: f32) -> Ray {
+        // First create the ordinary pinhole ray
+        let pinhole_ray = self.camera_ray(s, t);
+
+        // If the lens radius is zero, use the original ray
+        if self.lens_radius == 0.0 {
+            return pinhole_ray;
+        }
+
+        let pinhole_direction =
+            pinhole_ray.get_direction();
+
+        // Camera's forward direction
+        let forward = (-self.w).normalize();
+
+        //find where the pinhole ray intersects the focus plane
+        let denominator = pinhole_direction.dot(forward);
+
+        let focus_t = self.focus_distance / denominator;
+
+        //point where the ray intersets with focus plane
+        let focus_point = pinhole_ray.get_origin() + pinhole_direction * focus_t;
+
+        // Uniform random point on a lens disk
+        let random_radius = self.lens_radius * rand::random::<f32>().sqrt();
+
+        let random_angle = 2.0 * std::f32::consts::PI * rand::random::<f32>();
+
+        let lens_offset = self.u * (random_radius * random_angle.cos()) + self.v * (random_radius * random_angle.sin());
+
+        // Move the ray origin to the sampled lens point
+        let ray_origin = self.origin + lens_offset;
+
+        // Aim the ray toward the focus point
+        let ray_direction = (focus_point - ray_origin).normalize();
+
+        Ray::new(ray_origin, ray_direction)
+    }
+
+
     /*pub fn get_eye(&self) -> Vec3{
         self.origin
     }
